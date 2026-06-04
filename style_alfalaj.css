@@ -1,0 +1,56 @@
+  :root{
+    --cream:#f6f0e6;
+    --cream-2:#efe6d6;
+    --ink:#2a1f15;
+    --ink-soft:#6b5b48;
+    --gold:#f0b53e;
+    --gold-deep:#d99320;
+    --red:#b8341f;
+    --red-deep:#9a2a17;
+    --display:'Cormorant Garamond', Georgia, serif;
+    --body:'Manrope', system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);color:var(--ink);line-height:1.6;
+    background:
+      radial-gradient(70% 55% at 50% 0%, rgba(240,181,62,.18), transparent 60%),
+      linear-gradient(170deg,var(--cream) 0%, var(--cream-2) 100%);
+    min-height:100vh;-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;align-items:center;
+    padding:46px 24px 30px;text-align:center;
+  }
+  .logo{width:min(330px,72vw);height:auto;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .eyebrow{margin-top:34px;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--red);font-weight:600;animation:fade 1s .25s both}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3.2rem);
+    line-height:1.05;margin-top:14px;color:var(--ink);animation:fade 1s .35s both}
+  h1 em{font-style:italic;color:var(--gold-deep)}
+
+  .banner{margin:40px 0 8px;width:min(880px,100%);border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 60px -22px rgba(60,35,10,.5);position:relative;
+    animation:rise 1.1s .45s cubic-bezier(.2,.7,.2,1) both}
+  .banner img{display:block;width:100%;height:auto}
+  .banner::after{content:"";position:absolute;inset:0;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);border-radius:14px;pointer-events:none}
+
+  .contact{margin-top:46px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;
+    animation:fade 1.1s .65s both}
+  .card{background:rgba(255,255,255,.55);border:1px solid rgba(216,147,32,.3);
+    border-radius:12px;padding:20px 30px;min-width:240px;
+    backdrop-filter:blur(4px);transition:.3s}
+  .card:hover{transform:translateY(-3px);border-color:var(--gold-deep);
+    box-shadow:0 14px 30px -16px rgba(120,70,15,.45)}
+  .card .label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--red);font-weight:600;margin-bottom:8px}
+  .card a{font-family:var(--display);font-size:1.45rem;color:var(--ink);
+    text-decoration:none;font-weight:600;transition:.25s;white-space:nowrap}
+  .card a:hover{color:var(--gold-deep)}
+
+  footer{margin-top:auto;padding-top:54px;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-soft);animation:fade 1.2s .85s both}
+  footer .sep{color:var(--gold-deep);margin:0 10px}
+
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
